@@ -1,0 +1,357 @@
+{
+  "meta": {
+    "dataset": "ข้อมูลอุตสาหกรรมสีเขียวทั่วประเทศ",
+    "dataset_id": "diw-green-industry",
+    "config_file": "config/green.yaml",
+    "evaluated_at": "2026-03-30T15:06:08.851530",
+    "total_rows": 77038,
+    "engine_version": "2.0"
+  },
+  "dedup": {
+    "status": "confirmed",
+    "natural_key_columns": [
+      "GI_APPROVE",
+      "P_YEAR_A"
+    ],
+    "total_rows": 77038,
+    "unique_natural_keys": 77037,
+    "unique_surrogate_keys": 77037,
+    "true_duplicate_rows": 1,
+    "duplicate_rate": 0.0,
+    "clean_rows_after_dedup": 77037,
+    "sk_hash_collision_detected": false,
+    "top_duplicated_groups": [
+      {
+        "mac_nk": "GI(E) 1-15757/2565_2565",
+        "dup_count": 1
+      }
+    ],
+    "recommendation": "OK: duplicate rate 0.0% — อยู่ในระดับที่ยอมรับได้"
+  },
+  "summary": {
+    "threshold": 0.8,
+    "overall": {
+      "score": 0.996,
+      "result": "Pass"
+    },
+    "dimensions": {
+      "accuracy": {
+        "score": 0.9798,
+        "result": "Pass",
+        "label_th": "ความถูกต้องและสมบูรณ์",
+        "rule_count": 8
+      },
+      "relevancy": {
+        "score": 1.0,
+        "result": "Pass",
+        "label_th": "ตรงตามความต้องการของผู้ใช้",
+        "rule_count": 5
+      },
+      "consistency": {
+        "score": 1.0,
+        "result": "Pass",
+        "label_th": "ความสอดคล้องกัน",
+        "rule_count": 5
+      },
+      "timeliness": {
+        "score": 1.0,
+        "result": "Pass",
+        "label_th": "ความเป็นปัจจุบัน",
+        "rule_count": 3
+      },
+      "availability": {
+        "score": 1.0,
+        "result": "Pass",
+        "label_th": "ความพร้อมใช้",
+        "rule_count": 4
+      }
+    }
+  },
+  "detail": {
+    "accuracy": {
+      "AC1": {
+        "rule_id": "AC1",
+        "label": "GI_APPROVE ต้องไม่เป็น null",
+        "pass_count": 77038,
+        "total": 77038,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": false,
+        "evidence": null,
+        "note": null
+      },
+      "AC2": {
+        "rule_id": "AC2",
+        "label": "แหล่งข้อมูลน่าเชื่อถือ",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": "DF_FAC_GREEN (isingleform) — กรอ. หน่วยงานรัฐ",
+        "note": null
+      },
+      "AC3": {
+        "rule_id": "AC3",
+        "label": "FID ต้องไม่เป็น null",
+        "pass_count": 74866,
+        "total": 77038,
+        "score": 0.9718,
+        "finding": "2172 rows มีค่า null",
+        "auto_fill": false,
+        "evidence": null,
+        "note": null
+      },
+      "AC4": {
+        "rule_id": "AC4",
+        "label": "DATE_APPROVE ต้องไม่เป็น null",
+        "pass_count": 77038,
+        "total": 77038,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": false,
+        "evidence": null,
+        "note": null
+      },
+      "AC5": {
+        "rule_id": "AC5",
+        "label": "วิธีรวบรวมข้อมูลเหมาะสม",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": null,
+        "note": null
+      },
+      "AC6": {
+        "rule_id": "AC6",
+        "label": "Required fields ต้องไม่เป็น null",
+        "pass_count": 400682,
+        "total": 462228,
+        "score": 0.8668,
+        "finding": "null detail: {'END_APPROVE': 59374, 'FID': 2172}",
+        "auto_fill": false,
+        "evidence": null,
+        "note": null
+      },
+      "AC7": {
+        "rule_id": "AC7",
+        "label": "มีการประเมินปัญหาการรวบรวมข้อมูล",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": null,
+        "note": null
+      },
+      "AC8": {
+        "rule_id": "AC8",
+        "label": "มีมาตรการความปลอดภัยของข้อมูล",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": null,
+        "note": null
+      }
+    },
+    "relevancy": {
+      "RE1": {
+        "rule_id": "RE1",
+        "label": "ตรงตามความต้องการผู้ใช้",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": null,
+        "note": null
+      },
+      "RE2": {
+        "rule_id": "RE2",
+        "label": "ต้นทุนตรวจสอบสมเหตุสมผล",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": null,
+        "note": null
+      },
+      "RE3": {
+        "rule_id": "RE3",
+        "label": "มีเกณฑ์คุณภาพขั้นต่ำกำหนด",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": null,
+        "note": null
+      },
+      "RE4": {
+        "rule_id": "RE4",
+        "label": "ตรวจสอบข้อมูลซ้ำ (GI_APPROVE + P_YEAR_A)",
+        "pass_count": 77037,
+        "total": 77038,
+        "score": 1.0,
+        "finding": "duplicate rate 0.0% ≤ threshold 5% ✓",
+        "auto_fill": false,
+        "evidence": null,
+        "note": null
+      },
+      "RE5": {
+        "rule_id": "RE5",
+        "label": "เป็น High Value Dataset",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": null,
+        "note": null
+      }
+    },
+    "consistency": {
+      "CO1_GI_LEVEL": {
+        "rule_id": "CO1_GI_LEVEL",
+        "label": "GI_LEVEL ต้องเป็น ENUM 1/2/3/4/5",
+        "pass_count": 77038,
+        "total": 77038,
+        "score": 1.0,
+        "finding": "values_found: {1: 59929, 2: 8379, 3: 7622, 4: 922, 5: 186}",
+        "auto_fill": false,
+        "evidence": null,
+        "note": null
+      },
+      "CO1_DATE_LOGIC": {
+        "rule_id": "CO1_DATE_LOGIC",
+        "label": "END_APPROVE >= DATE_APPROVE",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": "[Hard] END_APPROVE >= DATE_APPROVE",
+        "note": null
+      },
+      "CO2": {
+        "rule_id": "CO2",
+        "label": "วิธีเก็บซ้ำให้ผลเหมือนกัน",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": null,
+        "note": null
+      },
+      "CO3": {
+        "rule_id": "CO3",
+        "label": "มีเอกสารและแนวปฏิบัติ",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": null,
+        "note": null
+      },
+      "CO4": {
+        "rule_id": "CO4",
+        "label": "ไม่มี trailing whitespace ใน text fields",
+        "pass_count": 154076,
+        "total": 154076,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": false,
+        "evidence": null,
+        "note": null
+      }
+    },
+    "timeliness": {
+      "TI1": {
+        "rule_id": "TI1",
+        "label": "P_YEAR_A อยู่ในช่วงที่สมเหตุสมผล",
+        "pass_count": 77038,
+        "total": 77038,
+        "score": 1.0,
+        "finding": "range: 2563–2569 ✓",
+        "auto_fill": false,
+        "evidence": null,
+        "note": null
+      },
+      "TI2": {
+        "rule_id": "TI2",
+        "label": "ข้อมูลอัปเดตตามความถี่ที่กำหนด (Annual)",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": null,
+        "note": null
+      },
+      "TI3": {
+        "rule_id": "TI3",
+        "label": "P_YEAR_A ไม่อยู่ในอนาคต",
+        "pass_count": 77038,
+        "total": 77038,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": false,
+        "evidence": null,
+        "note": null
+      }
+    },
+    "availability": {
+      "AV1": {
+        "rule_id": "AV1",
+        "label": "เข้าถึงได้ตาม license",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": null,
+        "note": null
+      },
+      "AV2": {
+        "rule_id": "AV2",
+        "label": "รูปแบบไฟล์มาตรฐานเปิด",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": null,
+        "note": null
+      },
+      "AV3": {
+        "rule_id": "AV3",
+        "label": "มี API endpoint",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": null,
+        "note": null
+      },
+      "AV4": {
+        "rule_id": "AV4",
+        "label": "มี Data Catalog + Glossary + DQ Rules",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": null,
+        "note": null
+      }
+    }
+  }
+}

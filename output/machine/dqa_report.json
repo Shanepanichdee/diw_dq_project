@@ -1,0 +1,397 @@
+{
+  "meta": {
+    "dataset": "ทะเบียนเครื่องจักรอุตสาหกรรมทั่วประเทศ",
+    "dataset_id": "diw-machine-registry",
+    "config_file": "config/machine.yaml",
+    "evaluated_at": "2026-03-30T15:06:09.593815",
+    "total_rows": 2200,
+    "engine_version": "2.0"
+  },
+  "dedup": {
+    "status": "pending_confirm",
+    "natural_key_columns": [
+      "BOOK_NO",
+      "APP_TYPE",
+      "CLASS_MAC",
+      "SUPPLIER"
+    ],
+    "total_rows": 2200,
+    "unique_natural_keys": 323,
+    "unique_surrogate_keys": 323,
+    "true_duplicate_rows": 1877,
+    "duplicate_rate": 0.8532,
+    "clean_rows_after_dedup": 323,
+    "sk_hash_collision_detected": false,
+    "top_duplicated_groups": [
+      {
+        "mac_nk": "471037_6_311_JAPAN",
+        "dup_count": 329
+      },
+      {
+        "mac_nk": "471037_10_311_JAPAN",
+        "dup_count": 195
+      },
+      {
+        "mac_nk": "471037_1_311_JAPAN",
+        "dup_count": 195
+      },
+      {
+        "mac_nk": "461058_6_311_KOREA",
+        "dup_count": 83
+      },
+      {
+        "mac_nk": "471000_1_405_NULL",
+        "dup_count": 54
+      }
+    ],
+    "recommendation": "CRITICAL: duplicate rate 85.3% สูงเกิน 50% — ต้องยืนยันกับเจ้าของข้อมูลว่าเป็น export pattern ปกติหรือ error"
+  },
+  "summary": {
+    "threshold": 0.8,
+    "overall": {
+      "score": 0.9512,
+      "result": "Pass"
+    },
+    "dimensions": {
+      "accuracy": {
+        "score": 0.9989,
+        "result": "Pass",
+        "label_th": "ความถูกต้องและสมบูรณ์",
+        "rule_count": 8
+      },
+      "relevancy": {
+        "score": 0.9,
+        "result": "Pass",
+        "label_th": "ตรงตามความต้องการของผู้ใช้",
+        "rule_count": 5
+      },
+      "consistency": {
+        "score": 0.8571,
+        "result": "Pass",
+        "label_th": "ความสอดคล้องกัน",
+        "rule_count": 7
+      },
+      "timeliness": {
+        "score": 1.0,
+        "result": "Pass",
+        "label_th": "ความเป็นปัจจุบัน",
+        "rule_count": 3
+      },
+      "availability": {
+        "score": 1.0,
+        "result": "Pass",
+        "label_th": "ความพร้อมใช้",
+        "rule_count": 4
+      }
+    }
+  },
+  "detail": {
+    "accuracy": {
+      "AC1": {
+        "rule_id": "AC1",
+        "label": "BOOK_NO ต้องไม่เป็น null",
+        "pass_count": 2200,
+        "total": 2200,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": false,
+        "evidence": null,
+        "note": null
+      },
+      "AC2": {
+        "rule_id": "AC2",
+        "label": "แหล่งข้อมูลน่าเชื่อถือ",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": "แหล่งข้อมูล: MAC_F_MACHINE (isingleform) — กรอ. หน่วยงานรัฐ",
+        "note": null
+      },
+      "AC3": {
+        "rule_id": "AC3",
+        "label": "MAC_QUANT ต้องไม่ null และ >= 1",
+        "pass_count": 2182,
+        "total": 2200,
+        "score": 0.9918,
+        "finding": "18 rows null หรือ <= 0",
+        "auto_fill": false,
+        "evidence": null,
+        "note": null
+      },
+      "AC4": {
+        "rule_id": "AC4",
+        "label": "PRICE ถ้ามีค่าต้องไม่ติดลบ (null ได้)",
+        "pass_count": 37,
+        "total": 37,
+        "score": 1.0,
+        "finding": "null: 2163/2200 rows (nullable ตาม business rule)",
+        "auto_fill": false,
+        "evidence": null,
+        "note": null
+      },
+      "AC5": {
+        "rule_id": "AC5",
+        "label": "วิธีรวบรวมข้อมูลเหมาะสมและเป็นกลาง",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": "แบบคำขอรับอนุญาต พ.ร.บ.โรงงาน 2535 — มาตรฐานราชการ",
+        "note": null
+      },
+      "AC6": {
+        "rule_id": "AC6",
+        "label": "Required fields ต้องไม่เป็น null",
+        "pass_count": 19782,
+        "total": 19800,
+        "score": 0.9991,
+        "finding": "null detail: {'MAC_QUANT': 18}",
+        "auto_fill": false,
+        "evidence": null,
+        "note": null
+      },
+      "AC7": {
+        "rule_id": "AC7",
+        "label": "มีการประเมินปัญหาการรวบรวมข้อมูล",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": "กรอ. มีขั้นตอนตรวจสอบก่อนเผยแพร่",
+        "note": null
+      },
+      "AC8": {
+        "rule_id": "AC8",
+        "label": "มีมาตรการความปลอดภัยของข้อมูล",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": "ระบบ isingleform มี authentication + access control",
+        "note": null
+      }
+    },
+    "relevancy": {
+      "RE1": {
+        "rule_id": "RE1",
+        "label": "ตรงตามความต้องการผู้ใช้",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": "จัดทำตามภารกิจ/อำนาจหน้าที่ กรอ. และนโยบาย Open Data",
+        "note": null
+      },
+      "RE2": {
+        "rule_id": "RE2",
+        "label": "ต้นทุนตรวจสอบสมเหตุสมผล",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": null,
+        "note": null
+      },
+      "RE3": {
+        "rule_id": "RE3",
+        "label": "มีเกณฑ์ความผิดพลาดที่ยอมรับได้",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": "กำหนดเกณฑ์ตาม Gold Layer DQ Rules ใน Data Catalog",
+        "note": null
+      },
+      "RE4": {
+        "rule_id": "RE4",
+        "label": "ตรวจสอบข้อมูลซ้ำ (Composite Natural Key)",
+        "pass_count": 323,
+        "total": 2200,
+        "score": null,
+        "finding": "PENDING: CRITICAL: duplicate rate 85.3% สูงเกิน 50% — ต้องยืนยันกับเจ้าของข้อมูลว่าเป็น export pattern ปกติหรือ error | duplicate rate: 85.3%",
+        "auto_fill": false,
+        "evidence": null,
+        "note": null
+      },
+      "RE5": {
+        "rule_id": "RE5",
+        "label": "เป็น High Value Dataset",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": "Master Data ของ กรอ. — ทะเบียนเครื่องจักรอุตสาหกรรมทั่วประเทศ",
+        "note": null
+      }
+    },
+    "consistency": {
+      "CO1_MSTATUS": {
+        "rule_id": "CO1_MSTATUS",
+        "label": "MSTATUS ต้องเป็น valid ENUM",
+        "pass_count": 2200,
+        "total": 2200,
+        "score": 1.0,
+        "finding": "values_found: {'Y': 1935, 'C': 265}",
+        "auto_fill": false,
+        "evidence": null,
+        "note": "พบ Y และ C ในข้อมูลจริง — pending confirm ว่า Y=ACTIVE, C=CANCELLED"
+      },
+      "CO1_APP_TYPE": {
+        "rule_id": "CO1_APP_TYPE",
+        "label": "APP_TYPE ต้องเป็น valid code",
+        "pass_count": 2200,
+        "total": 2200,
+        "score": 1.0,
+        "finding": "values_found: {1: 1259, 6: 633, 10: 261, 13: 28, 11: 18, 12: 1}",
+        "auto_fill": false,
+        "evidence": null,
+        "note": null
+      },
+      "CO1_CLASS_MAC": {
+        "rule_id": "CO1_CLASS_MAC",
+        "label": "CLASS_MAC ต้องเป็น 3-4 หลัก numeric (TSIC)",
+        "pass_count": 2200,
+        "total": 2200,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": false,
+        "evidence": null,
+        "note": null
+      },
+      "CO1_YEAR_MAC": {
+        "rule_id": "CO1_YEAR_MAC",
+        "label": "YEAR_MAC ต้องเป็น 4 หลัก พ.ศ.",
+        "pass_count": 0,
+        "total": 2200,
+        "score": 0.0,
+        "finding": "range found: 43–55, expected: 2514–2580",
+        "auto_fill": false,
+        "evidence": null,
+        "note": null
+      },
+      "CO2": {
+        "rule_id": "CO2",
+        "label": "วิธีเก็บซ้ำให้ผลเหมือนกัน",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": "ใช้ระบบ isingleform เดียวกัน",
+        "note": null
+      },
+      "CO3": {
+        "rule_id": "CO3",
+        "label": "มีเอกสารและแนวปฏิบัติ",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": "Data Catalog + Business Glossary 11 คำ + DQ Rules ครบ",
+        "note": null
+      },
+      "CO4": {
+        "rule_id": "CO4",
+        "label": "ไม่มี trailing whitespace ใน text fields",
+        "pass_count": 6600,
+        "total": 6600,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": false,
+        "evidence": null,
+        "note": null
+      }
+    },
+    "timeliness": {
+      "TI1": {
+        "rule_id": "TI1",
+        "label": "YEAR_MAC อยู่ในช่วงที่สมเหตุสมผล",
+        "pass_count": 2200,
+        "total": 2200,
+        "score": 1.0,
+        "finding": "range: 43–55 ✓",
+        "auto_fill": false,
+        "evidence": null,
+        "note": null
+      },
+      "TI2": {
+        "rule_id": "TI2",
+        "label": "ข้อมูลอัปเดตตามความถี่ที่กำหนด",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": "Update frequency: Monthly — ระบุใน Data Catalog",
+        "note": null
+      },
+      "TI3": {
+        "rule_id": "TI3",
+        "label": "ไม่มีข้อมูล YEAR_MAC ในอนาคต",
+        "pass_count": 2200,
+        "total": 2200,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": false,
+        "evidence": null,
+        "note": null
+      }
+    },
+    "availability": {
+      "AV1": {
+        "rule_id": "AV1",
+        "label": "เข้าถึงได้ตาม license",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": "Open Government Licence — Open Data 28 คอลัมน์",
+        "note": null
+      },
+      "AV2": {
+        "rule_id": "AV2",
+        "label": "รูปแบบไฟล์มาตรฐานเปิด หลาย platform",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": "API, CSV, JSON, RDF",
+        "note": null
+      },
+      "AV3": {
+        "rule_id": "AV3",
+        "label": "มี API endpoint",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": null,
+        "note": null
+      },
+      "AV4": {
+        "rule_id": "AV4",
+        "label": "มี Data Catalog + Glossary + DQ Rules",
+        "pass_count": 0,
+        "total": 0,
+        "score": 1.0,
+        "finding": null,
+        "auto_fill": true,
+        "evidence": "Data Catalog: ✓ | Glossary 11 คำ: ✓ | DQ Rules: ✓",
+        "note": null
+      }
+    }
+  }
+}

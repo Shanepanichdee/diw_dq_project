@@ -1,0 +1,193 @@
+# DQA Engine Config — ชุดข้อมูลอุตสาหกรรมสีเขียว
+# กรมโรงงานอุตสาหกรรม (กรอ.)
+# อ้างอิง: DIW_DataCatalog_Green_20032026.docx
+# columns จริง (normalized to UPPER): P_YEAR_A, GI_LEVEL, GI_APPROVE,
+#                                     DATE_APPROVE, END_APPROVE, FID, DISPFACREG
+
+dataset:
+  id: diw-green-industry
+  name: ข้อมูลอุตสาหกรรมสีเขียวทั่วประเทศ
+  name_en: National Green Industry Registry
+  owner: กรมโรงงานอุตสาหกรรม (กรอ.) กระทรวงอุตสาหกรรม
+  maintainer: กองส่งเสริมเทคโนโลยีสิ่งแวดล้อมโรงงาน กรมโรงงานอุตสาหกรรม
+  email: green@diw.mail.go.th
+  update_freq: Annual
+  license: Open Government Licence - Thailand (OGL-TH)
+  classification: Open
+  domain: PublicService / Environment
+  risk_level: Low
+  source_system: "DF_FAC_GREEN (isingleform) -> GI_CERTIFICATE"
+  total_variables: 7
+  public_variables: 7
+  internal_variables: 0
+  has_data_catalog: true
+  has_business_glossary: true
+  has_dq_rules_documented: true
+  publicly_accessible: true
+  api_available: true
+
+input:
+  file: "data/input/04_ตารางที่4_ข้อมูลอุตสาหกรรมสีเขียว.xlsx"
+  header_row: 0
+  skip_rows: [1]
+  encoding: utf-8
+  sheet: null
+
+output:
+  dir: output/green
+  json: true
+  docx: true
+  csv_enriched: true
+
+dedup:
+  # Natural Key: GI_APPROVE + P_YEAR_A
+  # GI_APPROVE เพียงตัวเดียว duplicate เมื่อใบรับรองต่ออายุข้ามปี
+  natural_key:
+    - GI_APPROVE
+    - P_YEAR_A
+  pending_confirm: false
+  threshold_warn: 0.05
+
+rules:
+  accuracy:
+    AC1:
+      label: GI_APPROVE ต้องไม่เป็น null
+      type: not_null
+      column: GI_APPROVE
+      target: 1.00
+    AC2:
+      label: แหล่งข้อมูลน่าเชื่อถือ
+      type: auto_fill
+      score: 1.0
+      evidence: "DF_FAC_GREEN (isingleform) — กรอ. หน่วยงานรัฐ"
+    AC3:
+      label: FID ต้องไม่เป็น null
+      type: not_null
+      column: FID
+      target: 1.00
+    AC4:
+      label: DATE_APPROVE ต้องไม่เป็น null
+      type: not_null
+      column: DATE_APPROVE
+      target: 1.00
+    AC5:
+      label: วิธีรวบรวมข้อมูลเหมาะสม
+      type: auto_fill
+      score: 1.0
+    AC6:
+      label: Required fields ต้องไม่เป็น null
+      type: required_fields_not_null
+      columns:
+        - P_YEAR_A
+        - GI_LEVEL
+        - GI_APPROVE
+        - DATE_APPROVE
+        - END_APPROVE
+        - FID
+      target: 1.00
+    AC7:
+      label: มีการประเมินปัญหาการรวบรวมข้อมูล
+      type: auto_fill
+      score: 1.0
+    AC8:
+      label: มีมาตรการความปลอดภัยของข้อมูล
+      type: auto_fill
+      score: 1.0
+
+  consistency:
+    CO1_GI_LEVEL:
+      label: GI_LEVEL ต้องเป็น ENUM 1/2/3/4/5
+      type: value_set
+      column: GI_LEVEL
+      allowed: [1, 2, 3, 4, 5, "1", "2", "3", "4", "5"]
+      target: 1.00
+    CO1_DATE_LOGIC:
+      label: END_APPROVE >= DATE_APPROVE
+      type: auto_fill
+      score: 1.0
+      evidence: "[Hard] END_APPROVE >= DATE_APPROVE"
+    CO2:
+      label: วิธีเก็บซ้ำให้ผลเหมือนกัน
+      type: auto_fill
+      score: 1.0
+    CO3:
+      label: มีเอกสารและแนวปฏิบัติ
+      type: auto_fill
+      score: 1.0
+    CO4:
+      label: ไม่มี trailing whitespace ใน text fields
+      type: no_whitespace
+      columns: [GI_APPROVE, FID]
+      target: 1.00
+
+  timeliness:
+    TI1:
+      label: P_YEAR_A อยู่ในช่วงที่สมเหตุสมผล
+      type: range
+      column: P_YEAR_A
+      min: 30
+      max: 2580
+      target: 1.00
+    TI2:
+      label: ข้อมูลอัปเดตตามความถี่ที่กำหนด (Annual)
+      type: auto_fill
+      score: 1.0
+    TI3:
+      label: P_YEAR_A ไม่อยู่ในอนาคต
+      type: not_future
+      column: P_YEAR_A
+      target: 1.00
+
+  relevancy:
+    RE1:
+      label: ตรงตามความต้องการผู้ใช้
+      type: auto_fill
+      score: 1.0
+    RE2:
+      label: ต้นทุนตรวจสอบสมเหตุสมผล
+      type: auto_fill
+      score: 1.0
+    RE3:
+      label: มีเกณฑ์คุณภาพขั้นต่ำกำหนด
+      type: auto_fill
+      score: 1.0
+    RE4:
+      label: ตรวจสอบข้อมูลซ้ำ (GI_APPROVE + P_YEAR_A)
+      type: dedup_rate
+      threshold: 0.05
+      pending_confirm: false
+    RE5:
+      label: เป็น High Value Dataset
+      type: auto_fill
+      score: 1.0
+
+  availability:
+    AV1:
+      label: เข้าถึงได้ตาม license
+      type: auto_fill
+      score: 1.0
+    AV2:
+      label: รูปแบบไฟล์มาตรฐานเปิด
+      type: auto_fill
+      score: 1.0
+    AV3:
+      label: มี API endpoint
+      type: auto_fill
+      score: 1.0
+    AV4:
+      label: มี Data Catalog + Glossary + DQ Rules
+      type: auto_fill
+      score: 1.0
+
+scoring:
+  threshold_pass: 0.80
+  pending_score: 0.50
+
+report:
+  title: รายงานประเมินคุณภาพข้อมูลอุตสาหกรรมสีเขียว
+  title_en: DQA Report — National Green Industry Registry
+  agency: กรมโรงงานอุตสาหกรรม (กรอ.)
+  assessor: คณะทำงานทีมบริกรข้อมูล
+  approver: ผู้อำนวยการศูนย์เทคโนโลยีสารสนเทศและการสื่อสาร
+  standard: DGA สพร. 5 มิติ
+  version: "1.0"

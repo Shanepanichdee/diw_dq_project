@@ -1,0 +1,13 @@
+# DQA Engine v2.0 — Requirements
+# pip install -r requirements.txt
+
+# Core
+pandas>=2.0
+openpyxl>=3.1       # อ่าน/เขียน .xlsx
+PyYAML>=6.0         # อ่าน config .yaml
+
+# Report
+python-docx>=1.1    # สร้าง Word report
+
+# Optional — Great Expectations (Level B ในอนาคต)
+# great-expectations>=0.18

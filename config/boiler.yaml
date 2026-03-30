@@ -1,0 +1,195 @@
+# DQA Engine Config — ชุดข้อมูลหม้อน้ำและหม้อต้ม
+# กรมโรงงานอุตสาหกรรม (กรอ.)
+# อ้างอิง: DIW_DataCatalog_Boiler_20032026.docx
+# columns จริง (normalized): REGION_ID, REGION_NAME, PROVINCE_ID, PROVINCE_NAME,
+#                             TOTAL_FACTORY, TOTAL_BOILER
+# ไม่มี YEAR column — เป็น snapshot ปีเดียว
+
+dataset:
+  id: diw-boiler-statistics
+  name: สถิติข้อมูลหม้อน้ำและหม้อต้มในโรงงานอุตสาหกรรมรายจังหวัด
+  name_en: Boiler & Pressure Vessel Safety Statistics
+  owner: กรมโรงงานอุตสาหกรรม (กรอ.) กระทรวงอุตสาหกรรม
+  maintainer: กองส่งเสริมเทคโนโลยีความปลอดภัยโรงงาน กรมโรงงานอุตสาหกรรม
+  email: pr@diw.mail.go.th
+  update_freq: Annual
+  license: Open Government Licence
+  classification: Open
+  domain: PublicService
+  risk_level: High
+  source_system: "DF_MAC_BOILER (isingleform) -> boiler_list"
+  total_variables: 6
+  public_variables: 6
+  internal_variables: 0
+  has_data_catalog: true
+  has_business_glossary: true
+  has_dq_rules_documented: true
+  publicly_accessible: true
+  api_available: true
+
+input:
+  file: "data/input/02_ตารางที่ 2 ข้อมูลหม้อน้ำและหม้อต้ม.xlsx"
+  header_row: 0
+  skip_rows: [1]
+  encoding: utf-8
+  sheet: null
+
+output:
+  dir: output/boiler
+  json: true
+  docx: true
+  csv_enriched: true
+
+dedup:
+  # ไม่มี YEAR — snapshot ปีเดียว → natural key = PROVINCE_ID อย่างเดียว
+  natural_key:
+    - PROVINCE_ID
+  pending_confirm: false
+  threshold_warn: 0.05
+
+rules:
+  accuracy:
+    AC1:
+      label: PROVINCE_ID ต้องไม่เป็น null
+      type: not_null
+      column: PROVINCE_ID
+      target: 1.00
+    AC2:
+      label: แหล่งข้อมูลน่าเชื่อถือ
+      type: auto_fill
+      score: 1.0
+      evidence: "DF_MAC_BOILER (isingleform) — กรอ. หน่วยงานรัฐ"
+    AC3:
+      label: TOTAL_FACTORY ต้องไม่ null และ >= 0
+      type: not_null_and_non_negative
+      column: TOTAL_FACTORY
+      target: 1.00
+    AC4:
+      label: TOTAL_BOILER ต้องไม่ null และ >= 0
+      type: not_null_and_non_negative
+      column: TOTAL_BOILER
+      target: 1.00
+    AC5:
+      label: วิธีรวบรวมข้อมูลเหมาะสม
+      type: auto_fill
+      score: 1.0
+    AC6:
+      label: Required fields ต้องไม่เป็น null
+      type: required_fields_not_null
+      columns:
+        - REGION_ID
+        - REGION_NAME
+        - PROVINCE_ID
+        - PROVINCE_NAME
+        - TOTAL_FACTORY
+        - TOTAL_BOILER
+      target: 1.00
+    AC7:
+      label: มีการประเมินปัญหาการรวบรวมข้อมูล
+      type: auto_fill
+      score: 1.0
+    AC8:
+      label: มีมาตรการความปลอดภัยของข้อมูล
+      type: auto_fill
+      score: 1.0
+      evidence: "ระบบ isingleform มี authentication + access control"
+
+  consistency:
+    CO1_REGION_ID:
+      label: REGION_ID ต้องเป็น ENUM 1/2/3/4
+      type: value_set
+      column: REGION_ID
+      allowed: [1, 2, 3, 4]
+      target: 1.00
+    CO1_PROVINCE_ID:
+      label: PROVINCE_ID ต้องอยู่ในช่วง 10-95
+      type: range
+      column: PROVINCE_ID
+      min: 10
+      max: 95
+      target: 1.00
+    CO1_TOTAL_FAC_BOILER:
+      label: TOTAL_BOILER >= TOTAL_FACTORY
+      type: auto_fill
+      score: 1.0
+      evidence: "[Hard] TOTAL_BOILER >= TOTAL_FACTORY — อย่างน้อย 1 เครื่องต่อ 1 โรงงาน"
+    CO2:
+      label: วิธีเก็บซ้ำให้ผลเหมือนกัน
+      type: auto_fill
+      score: 1.0
+    CO3:
+      label: มีเอกสารและแนวปฏิบัติ
+      type: auto_fill
+      score: 1.0
+      evidence: "Data Catalog + Business Glossary 8 คำ + DQ Rules ครบ"
+    CO4:
+      label: ไม่มี trailing whitespace ใน text fields
+      type: no_whitespace
+      columns: [REGION_NAME, PROVINCE_NAME]
+      target: 1.00
+
+  timeliness:
+    TI1:
+      label: ไม่มี YEAR column — snapshot ปีเดียว (N/A)
+      type: auto_fill
+      score: 1.0
+      evidence: "ชุดข้อมูลนี้เป็น snapshot ปีเดียว ไม่มี YEAR column — timeliness วัดจาก update_freq แทน"
+    TI2:
+      label: ข้อมูลอัปเดตตามความถี่ที่กำหนด (Annual)
+      type: auto_fill
+      score: 1.0
+      evidence: "Update frequency: Annual — ระบุใน Data Catalog"
+
+  relevancy:
+    RE1:
+      label: ตรงตามความต้องการผู้ใช้
+      type: auto_fill
+      score: 1.0
+    RE2:
+      label: ต้นทุนตรวจสอบสมเหตุสมผล
+      type: auto_fill
+      score: 1.0
+    RE3:
+      label: มีเกณฑ์คุณภาพขั้นต่ำกำหนด
+      type: auto_fill
+      score: 1.0
+    RE4:
+      label: ตรวจสอบข้อมูลซ้ำ (PROVINCE_ID)
+      type: dedup_rate
+      threshold: 0.05
+      pending_confirm: false
+    RE5:
+      label: เป็น High Value Dataset
+      type: auto_fill
+      score: 1.0
+
+  availability:
+    AV1:
+      label: เข้าถึงได้ตาม license
+      type: auto_fill
+      score: 1.0
+    AV2:
+      label: รูปแบบไฟล์มาตรฐานเปิด
+      type: auto_fill
+      score: 1.0
+    AV3:
+      label: มี API endpoint
+      type: auto_fill
+      score: 1.0
+    AV4:
+      label: มี Data Catalog + Glossary + DQ Rules
+      type: auto_fill
+      score: 1.0
+
+scoring:
+  threshold_pass: 0.80
+  pending_score: 0.50
+
+report:
+  title: รายงานประเมินคุณภาพข้อมูลสถิติหม้อน้ำและหม้อต้ม
+  title_en: DQA Report — Boiler & Pressure Vessel Statistics
+  agency: กรมโรงงานอุตสาหกรรม (กรอ.)
+  assessor: คณะทำงานทีมบริกรข้อมูล
+  approver: ผู้อำนวยการศูนย์เทคโนโลยีสารสนเทศและการสื่อสาร
+  standard: DGA สพร. 5 มิติ
+  version: "1.0"

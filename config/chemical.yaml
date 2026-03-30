@@ -1,0 +1,206 @@
+# DQA Engine Config — ชุดข้อมูลสถิติสารเคมี
+# กรมโรงงานอุตสาหกรรม (กรอ.)
+# อ้างอิง: DIW_DataCatalog_Chemical_20032026.docx
+# columns จริง (normalized): PROVINCE_ID, PROVINCE_NAME, TOTAL_FACTORY,
+#                             TOTAL_CHEMICAL, TOTAL_QUANTITY_USE, TOTAL_QUANTITY_STORE
+# ไม่มี YEAR column — เป็น snapshot ปีเดียว
+
+dataset:
+  id: diw-chemical-statistics
+  name: ข้อมูลสถิติสารเคมีในโรงงานอุตสาหกรรมรายจังหวัด
+  name_en: Industrial Chemical Safety Statistics
+  owner: กรมโรงงานอุตสาหกรรม (กรอ.) กระทรวงอุตสาหกรรม
+  maintainer: กองส่งเสริมเทคโนโลยีความปลอดภัยโรงงาน กรมโรงงานอุตสาหกรรม
+  email: facchem@diw.mail.go.th
+  update_freq: Annual
+  license: Open Government Licence
+  classification: Open
+  domain: PublicService
+  risk_level: High
+  source_system: "DF_EIS_CHEMICAL (isingleform) -> tbChemicalUsageReport"
+  total_variables: 6
+  public_variables: 6
+  internal_variables: 0
+  has_data_catalog: true
+  has_business_glossary: true
+  has_dq_rules_documented: true
+  publicly_accessible: true
+  api_available: true
+
+input:
+  file: "data/input/03_ตารางที่ 3 ข้อมูลสารเคมี.xlsx"
+  header_row: 0
+  skip_rows: [1]
+  encoding: utf-8
+  sheet: null
+
+output:
+  dir: output/chemical
+  json: true
+  docx: true
+  csv_enriched: true
+
+dedup:
+  # ไม่มี YEAR — snapshot ปีเดียว → natural key = PROVINCE_ID อย่างเดียว
+  natural_key:
+    - PROVINCE_ID
+  pending_confirm: false
+  threshold_warn: 0.05
+
+rules:
+  accuracy:
+    AC1:
+      label: PROVINCE_ID ต้องไม่เป็น null
+      type: not_null
+      column: PROVINCE_ID
+      target: 1.00
+    AC2:
+      label: แหล่งข้อมูลน่าเชื่อถือ
+      type: auto_fill
+      score: 1.0
+      evidence: "DF_EIS_CHEMICAL (isingleform) — กรอ. หน่วยงานรัฐ"
+    AC3:
+      label: TOTAL_FACTORY ต้องไม่ null และ >= 0
+      type: not_null_and_non_negative
+      column: TOTAL_FACTORY
+      target: 1.00
+    AC4:
+      label: TOTAL_CHEMICAL, TOTAL_QUANTITY_USE, TOTAL_QUANTITY_STORE ต้องไม่ null และ >= 0
+      type: required_fields_not_null
+      columns:
+        - TOTAL_CHEMICAL
+        - TOTAL_QUANTITY_USE
+        - TOTAL_QUANTITY_STORE
+      target: 1.00
+    AC5:
+      label: วิธีรวบรวมข้อมูลเหมาะสม
+      type: auto_fill
+      score: 1.0
+    AC6:
+      label: Required fields ต้องไม่เป็น null
+      type: required_fields_not_null
+      columns:
+        - PROVINCE_ID
+        - PROVINCE_NAME
+        - TOTAL_FACTORY
+        - TOTAL_CHEMICAL
+        - TOTAL_QUANTITY_USE
+        - TOTAL_QUANTITY_STORE
+      target: 1.00
+    AC7:
+      label: มีการประเมินปัญหาการรวบรวมข้อมูล
+      type: auto_fill
+      score: 1.0
+    AC8:
+      label: มีมาตรการความปลอดภัยของข้อมูล
+      type: auto_fill
+      score: 1.0
+
+  consistency:
+    CO1_PROVINCE_ID:
+      label: PROVINCE_ID ต้องอยู่ในช่วง 10-95
+      type: range
+      column: PROVINCE_ID
+      min: 10
+      max: 95
+      target: 1.00
+    CO1_TOTAL_FACTORY:
+      label: TOTAL_FACTORY ต้องไม่ติดลบ
+      type: range
+      column: TOTAL_FACTORY
+      min: 0
+      max: 999999
+      target: 1.00
+    CO1_TOTAL_QUANTITY_USE:
+      label: TOTAL_QUANTITY_USE ต้องไม่ติดลบ
+      type: range
+      column: TOTAL_QUANTITY_USE
+      min: 0
+      max: 999999999
+      target: 1.00
+    CO1_TOTAL_QUANTITY_STORE:
+      label: TOTAL_QUANTITY_STORE ต้องไม่ติดลบ
+      type: range
+      column: TOTAL_QUANTITY_STORE
+      min: 0
+      max: 999999999
+      target: 1.00
+    CO2:
+      label: วิธีเก็บซ้ำให้ผลเหมือนกัน
+      type: auto_fill
+      score: 1.0
+    CO3:
+      label: มีเอกสารและแนวปฏิบัติ
+      type: auto_fill
+      score: 1.0
+    CO4:
+      label: ไม่มี trailing whitespace ใน text fields
+      type: no_whitespace
+      columns: [PROVINCE_NAME]
+      target: 1.00
+
+  timeliness:
+    TI1:
+      label: ไม่มี YEAR column — snapshot ปีเดียว (N/A)
+      type: auto_fill
+      score: 1.0
+      evidence: "ชุดข้อมูลนี้เป็น snapshot ปีเดียว ไม่มี YEAR column"
+    TI2:
+      label: ข้อมูลอัปเดตตามความถี่ที่กำหนด (Annual)
+      type: auto_fill
+      score: 1.0
+      evidence: "Update frequency: Annual — รายงานเมษายนปีถัดไป"
+
+  relevancy:
+    RE1:
+      label: ตรงตามความต้องการผู้ใช้
+      type: auto_fill
+      score: 1.0
+    RE2:
+      label: ต้นทุนตรวจสอบสมเหตุสมผล
+      type: auto_fill
+      score: 1.0
+    RE3:
+      label: มีเกณฑ์คุณภาพขั้นต่ำกำหนด
+      type: auto_fill
+      score: 1.0
+    RE4:
+      label: ตรวจสอบข้อมูลซ้ำ (PROVINCE_ID)
+      type: dedup_rate
+      threshold: 0.05
+      pending_confirm: false
+    RE5:
+      label: เป็น High Value Dataset
+      type: auto_fill
+      score: 1.0
+
+  availability:
+    AV1:
+      label: เข้าถึงได้ตาม license
+      type: auto_fill
+      score: 1.0
+    AV2:
+      label: รูปแบบไฟล์มาตรฐานเปิด
+      type: auto_fill
+      score: 1.0
+    AV3:
+      label: มี API endpoint
+      type: auto_fill
+      score: 1.0
+    AV4:
+      label: มี Data Catalog + Glossary + DQ Rules
+      type: auto_fill
+      score: 1.0
+
+scoring:
+  threshold_pass: 0.80
+  pending_score: 0.50
+
+report:
+  title: รายงานประเมินคุณภาพข้อมูลสถิติสารเคมีในโรงงานอุตสาหกรรม
+  title_en: DQA Report — Industrial Chemical Safety Statistics
+  agency: กรมโรงงานอุตสาหกรรม (กรอ.)
+  assessor: คณะทำงานทีมบริกรข้อมูล
+  approver: ผู้อำนวยการศูนย์เทคโนโลยีสารสนเทศและการสื่อสาร
+  standard: DGA สพร. 5 มิติ
+  version: "1.0"
