@@ -1,0 +1,13 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS generated files
+.DS_Store
+
+# Office Temp files
+~$*
+
+# Local data (if you don't want to push raw Excel files to GitHub)
+# data/input/

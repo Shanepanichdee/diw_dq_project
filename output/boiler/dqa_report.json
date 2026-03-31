@@ -3,7 +3,7 @@
     "dataset": "สถิติข้อมูลหม้อน้ำและหม้อต้มในโรงงานอุตสาหกรรมรายจังหวัด",
     "dataset_id": "diw-boiler-statistics",
     "config_file": "config/boiler.yaml",
-    "evaluated_at": "2026-03-30T15:06:03.987297",
+    "evaluated_at": "2026-03-30T20:37:14.110746",
     "total_rows": 75,
     "engine_version": "2.0"
   },
